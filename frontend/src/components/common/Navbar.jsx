@@ -32,7 +32,7 @@ export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     return (
-        <header className="bg-white border-b border-[#dfe6ee]">
+        <header className="sticky top-0 z-50 bg-white border-b border-[#dfe6ee]">
 
             {/* Main Navbar */}
             <div className="max-w-290 mx-auto px-4 sm:px-7 min-h-17.5 flex items-center justify-between gap-4">

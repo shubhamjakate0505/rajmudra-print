@@ -1,6 +1,4 @@
 
-
-
 # Rajmudra Print
 
 A full-stack multi-service platform providing:

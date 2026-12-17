@@ -41,8 +41,8 @@ export default function Footer() {
                 {/* Main Footer */}
                 <div className="grid grid-cols-2
                     md:grid-cols-[1.2fr_1fr_1fr_1.2fr]
-                    gap-[18px] md:gap-[25px]
-                    pt-[30px] pb-[22px]">
+                    gap-4.5 md:gap-6.5
+                    pt-7.5 pb-5.5">
 
                     {/* Brand Section */}
                     <div>
@@ -55,7 +55,7 @@ export default function Footer() {
                         </Link>
 
                         <p className="text-[13px] mt-2">
-                            News, services &amp; events.
+                            News, services  events.
                         </p>
 
                         <p

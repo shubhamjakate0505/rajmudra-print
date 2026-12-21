@@ -2,34 +2,37 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
 import { Menu, X } from "lucide-react";
+import { useLanguage } from "../../hooks/useLanguage";
+
+
 
 const navLinks = [
     {
-        name: "Home",
-        marathi: "मुख्यपृष्ठ",
+        key: "navbar.home",
         path: "/"
     },
     {
-        name: "News",
-        marathi: "बातम्या",
+        key: "navbar.news",
         path: "/news"
     },
     {
-        name: "ID Cards",
-        marathi: "ओळखपत्रे",
+        key: "navbar.idCards",
         path: "/id-cards"
     },
     {
-        name: "Competitions",
-        marathi: "स्पर्धा",
+        key: "navbar.competitions",
         path: "/competitions"
     }
 ];
 
 export default function Navbar() {
 
-    const [language, setLanguage] = useState("both");
+
+    const { language, setLanguage, t } = useLanguage();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+
+
 
     return (
         <header className="sticky top-0 z-50 bg-white border-b border-[#dfe6ee]">
@@ -68,25 +71,22 @@ export default function Navbar() {
                             end={link.path === "/"}
                             className={({ isActive }) =>
                                 `flex flex-col items-center font-medium transition-colors
-                                ${
-                                    isActive
-                                        ? "text-teal-700"
-                                        : "text-slate-800 hover:text-teal-700"
+                                ${isActive
+                                    ? "text-teal-700"
+                                    : "text-slate-800 hover:text-teal-700"
                                 }`
                             }
                         >
-                            {language !== "mr" && (
-                                <span>{link.name}</span>
-                            )}
+                            {language === "both" ? (
+                                <>
+                                    <span>{t(link.key, "en")}</span>
 
-                            {language !== "en" && (
-                                <span className={
-                                    language === "both"
-                                        ? "text-xs text-slate-500"
-                                        : "text-base"
-                                }>
-                                    {link.marathi}
-                                </span>
+                                    <span className="text-xs text-slate-500">
+                                        {t(link.key, "mr")}
+                                    </span>
+                                </>
+                            ) : (
+                                <span>{t(link.key)}</span>
                             )}
                         </NavLink>
                     ))}
@@ -145,27 +145,14 @@ export default function Navbar() {
                             onClick={() => setIsMenuOpen(false)}
                             className={({ isActive }) =>
                                 `flex flex-col px-4 py-3 mb-1 rounded-lg transition-colors
-                                ${
-                                    isActive
-                                        ? "bg-teal-50 text-teal-700"
-                                        : "text-slate-800 hover:bg-slate-50"
+                                ${isActive
+                                    ? "bg-teal-50 text-teal-700"
+                                    : "text-slate-800 hover:bg-slate-50"
                                 }`
                             }
                         >
 
-                            {language !== "mr" && (
-                                <span>{link.name}</span>
-                            )}
-
-                            {language !== "en" && (
-                                <span className={
-                                    language === "both"
-                                        ? "text-xs text-slate-500"
-                                        : "text-base"
-                                }>
-                                    {link.marathi}
-                                </span>
-                            )}
+                            {t(link.key)}
 
                         </NavLink>
                     ))}

@@ -4,6 +4,7 @@ import Home from './components/common/Home'
 import News from './pages/News'
 import Navbar from './components/common/Navbar'
 import NewsDetails from './pages/NewsDetails'
+import Footer from './components/common/Footer'
 
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
       <Route path='/news' element={<News/>}></Route>
       <Route path='/news/:id' element={<NewsDetails/>}></Route>
    </Routes>
+   <Footer/>
     </>
    
   )

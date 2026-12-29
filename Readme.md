@@ -17,4 +17,4 @@ A full-stack multi-service platform providing:
 
 ## Project Status
 
-Under Development
+Under Development. 

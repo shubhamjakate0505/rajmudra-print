@@ -100,7 +100,7 @@ export default function News() {
           <Advertisement/>
         </div>
     </section>
-    <Footer/>
+    
    </main>
   )
 }

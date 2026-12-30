@@ -37,7 +37,7 @@ export default function EpaperArchive() {
 
               <div className='mt-6'>
                     
-                <NewspaperCard/>
+                <NewspaperCard />
               </div>
           
             

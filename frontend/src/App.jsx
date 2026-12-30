@@ -6,6 +6,7 @@ import Navbar from './components/common/Navbar'
 import NewsDetails from './pages/NewsDetails'
 import Footer from './components/common/Footer'
 import EpaperArchive from './pages/EpaperArchive'
+import IdcardPage from './pages/IdcardPage'
 
 
 function App() {
@@ -17,6 +18,8 @@ function App() {
       <Route path='/news' element={<News/>}></Route>
       <Route path='/news/:id' element={<NewsDetails/>}></Route>
       <Route path='/epaper' element={<EpaperArchive/>}></Route>
+      <Route path='/id-cards' element={<IdcardPage/>}></Route>
+
    </Routes>
    <Footer/>
     </>
